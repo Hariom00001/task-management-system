@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ───────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-base:       #09090b;
+  --bg-surface:    #18181b;
+  --bg-raised:     #27272a;
+  --bg-input:      #09090b;
+  --border:        #3f3f46;
+  --border-subtle: #27272a;
+  --text-primary:  #fafafa;
+  --text-secondary:#a1a1aa;
+  --text-muted:    #52525b;
+  --ring:          #6366f1;
+}
+
+[data-theme="light"] {
+  --bg-base:       #f8fafc;
+  --bg-surface:    #ffffff;
+  --bg-raised:     #f1f5f9;
+  --bg-input:      #ffffff;
+  --border:        #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --text-primary:  #0f172a;
+  --text-secondary:#475569;
+  --text-muted:    #94a3b8;
+  --ring:          #6366f1;
+}
+
+/* ── Base ────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ── Animations ─────────────────────────────── */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(1.5rem) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0)       scale(1); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-slide-in  { animation: slide-in-right 0.25s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-fade-up   { animation: fade-up 0.2s ease both; }
+.animate-spin      { animation: spin 0.8s linear infinite; }
+
+/* ── Utility ─────────────────────────────────── */
+.surface  { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.raised   { background-color: var(--bg-raised); }
+.themed-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.themed-input::placeholder { color: var(--text-muted); }
+.themed-input:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent); }
